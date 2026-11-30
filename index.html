@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Just Friend — Pahami Perasaanmu</title>
+  <meta name="description" content="Ruang untuk memahami perasaan, cerita, dan hubunganmu.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="brand" onclick="goHome()">
+      just friend<span>.</span>
+    </a>
+    <button class="menu-button" onclick="goHome()">Beranda</button>
+  </header>
+
+  <main>
+
+    <!-- BERANDA -->
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <div class="hero-tag">
+          <span class="status-dot"></span>
+          RUANG CERITA DAN PERASAAN
+        </div>
+
+        <h1>
+          Kadang, yang bikin bingung bukan dia.
+          <span>Tapi perasaan kita sendiri.</span>
+        </h1>
+
+        <p class="hero-description">
+          Ada seseorang yang akhir-akhir ini terus muncul di pikiranmu?
+          Cerita aja. Kita coba pahami semuanya, pelan-pelan.
+        </p>
+
+        <button class="primary-button" onclick="showPage('storyPage')">
+          Mulai cerita <span>→</span>
+        </button>
+
+        <div class="hero-note">
+          Tidak perlu punya jawaban untuk semuanya.
+        </div>
+      </div>
+
+      <div class="feature-section">
+        <div class="section-heading">
+          <span class="eyebrow">APA YANG BISA KAMU LAKUKAN?</span>
+          <h2>Bukan sekadar tempat curhat.</h2>
+          <p>Kami ingin membantumu melihat sesuatu dari sudut pandang yang berbeda.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Ruang Cerita</h3>
+            <p>Masuk ke percakapan simulasi dan ungkapkan apa yang sebenarnya ingin kamu katakan.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🧩</div>
+            <h3>Pahami Perasaan</h3>
+            <p>Kenali kemungkinan pola di balik rasa suka, kehilangan, nyaman, dan kebingungan.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <h3>Cek Kenyataan</h3>
+            <p>Pisahkan apa yang benar-benar terjadi dari apa yang selama ini kamu bayangkan.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="quote-section">
+        <p>"Kita nggak selalu butuh jawaban dari orang lain. Kadang kita cuma perlu memahami diri sendiri."</p>
+        <span>— Just Friend</span>
+      </div>
+    </section>
+
+    <!-- PILIH CERITA -->
+    <section id="storyPage" class="page">
+      <div class="content-container">
+        <button class="back-button" onclick="showPage('homePage')">← Kembali</button>
+
+        <div class="page-heading">
+          <span class="eyebrow">MULAI DARI SINI</span>
+          <h2>Lagi ada cerita apa?</h2>
+          <p>Pilih yang paling mendekati keadaanmu sekarang. Nggak harus sempurna.</p>
+        </div>
+
+        <div class="story-list">
+          <button class="story-option" onclick="startChat('crush')">
+            <span class="story-emoji">💗</span>
+            <span class="story-text">
+              <strong>Aku lagi suka seseorang</strong>
+              <small>Tapi masih bingung harus bagaimana.</small>
+            </span>
+            <span class="story-arrow">→</span>
+          </button>
+
+          <button class="story-option" onclick="startChat('unclear')">
+            <span class="story-emoji">🥲</span>
+            <span class="story-text">
+              <strong>Hubungan kami nggak jelas</strong>
+              <small>Dekat, tapi sebenarnya nggak tahu apa-apa.</small>
+            </span>
+            <span class="story-arrow">→</span>
+          </button>
+
+          <button class="story-option" onclick="startChat('past')">
+            <span class="story-emoji">🌧️</span>
+            <span class="story-text">
+              <strong>Aku masih kepikiran seseorang</strong>
+              <small>Padahal semuanya sudah berlalu.</small>
+            </span>
+            <span class="story-arrow">→</span>
+          </button>
+
+          <button class="story-option" onclick="startChat('friend')">
+            <span class="story-emoji">🫧</span>
+            <span class="story-text">
+              <strong>Kami dekat sebagai teman</strong>
+              <small>Tapi aku mulai merasakan sesuatu.</small>
+            </span>
+            <span class="story-arrow">→</span>
+          </button>
+
+          <button class="story-option" onclick="startChat('confused')">
+            <span class="story-emoji">☁️</span>
+            <span class="story-text">
+              <strong>Aku bingung sama perasaanku</strong>
+              <small>Nggak tahu ini suka, nyaman, atau cuma kesepian.</small>
+            </span>
+            <span class="story-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUANG CHAT -->
+    <section id="chatPage" class="page">
+      <div class="chat-shell">
+        <div class="chat-header">
+          <button class="chat-back" onclick="showPage('storyPage')">←</button>
+
+          <div class="avatar">J</div>
+
+          <div class="chat-person">
+            <strong>Ruang Cerita</strong>
+            <small><span class="online-dot"></span> Percakapan simulasi</small>
+          </div>
+
+          <button class="chat-more" onclick="showInfo()">ⓘ</button>
+        </div>
+
+        <div class="chat-notice">
+          Ini percakapan simulasi untuk membantumu memahami perasaan.
+          Bukan pesan sungguhan dari orang yang kamu pikirkan.
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+          <div class="date-divider">Hari ini</div>
+        </div>
+
+        <div id="typingIndicator" class="typing-indicator hidden">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div id="quickReplies" class="quick-replies"></div>
+
+        <form id="chatForm" class="chat-input-area">
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="Tulis jawabanmu..."
+            autocomplete="off"
+            maxlength="500"
+          >
+          <button type="submit" aria-label="Kirim pesan">➤</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- HASIL ANALISIS -->
+    <section id="resultPage" class="page">
+      <div class="result-container">
+        <button class="back-button" onclick="showPage('storyPage')">← Kembali</button>
+
+        <div class="result-heading">
+          <span class="eyebrow">HASIL PERJALANANMU</span>
+          <h2>Coba kita lihat apa yang sebenarnya sedang kamu rasakan.</h2>
+          <p>Ini bukan penilaian mutlak. Anggap sebagai bahan untuk mengenali dirimu sendiri.</p>
+        </div>
+
+        <div class="result-card main-result">
+          <span class="result-label">POLA YANG TERLIHAT</span>
+          <h3 id="resultTitle">Sedang memahami perasaan</h3>
+          <p id="resultDescription"></p>
+        </div>
+
+        <div class="result-card">
+          <span class="result-label">DARI CERITAMU</span>
+          <h3>Hal yang kami tangkap</h3>
+          <p id="resultEvidence"></p>
+        </div>
+
+        <div class="result-card">
+          <span class="result-label">COBA PIKIRKAN LAGI</span>
+          <h3>Pertanyaan untuk dirimu</h3>
+          <p id="resultQuestion"></p>
+        </div>
+
+        <div class="result-card reality-card">
+          <span class="result-label">CEK KENYATAAN</span>
+          <h3>Jangan buru-buru menyimpulkan.</h3>
+          <p>
+            Kita bisa memahami perasaanmu dari cerita ini, tetapi kita
+            tidak bisa memastikan apa yang dirasakan orang lain tanpa
+            komunikasi langsung dengannya.
+          </p>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-button" onclick="restartChat()">Coba cerita lagi →</button>
+          <button class="secondary-button" onclick="goHome()">Kembali ke beranda</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="#" class="brand">just friend<span>.</span></a>
+    <p>Pahami dulu, baru putuskan.</p>
+    <small>© 2026 Just Friend. Ruang untuk memahami diri sendiri.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
